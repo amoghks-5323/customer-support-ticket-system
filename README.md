@@ -244,3 +244,73 @@ LinkedIn: https://www.linkedin.com/in/amoghks5323
 
 Personal Backend Development Portfolio Project
 
+## Frontend Dashboard
+
+SupportDesk provides a responsive customer support
+dashboard integrated with Flask REST APIs and MySQL.
+
+### Dashboard Features
+
+- Real-time ticket statistics
+- Create and manage customer support tickets
+- Search and filter tickets
+- Priority classification
+- Ticket status management
+- Agent assignment
+- Ticket deletion with confirmation
+- Interactive status distribution chart
+- Priority breakdown analytics
+- Responsive user interface
+
+## Application Screenshots
+
+### Support Dashboard
+
+![Dashboard](screenshots/dashboard.png)
+
+### Create New Ticket
+
+![Create Ticket](screenshots/create-ticket.png)
+
+### Ticket Management
+
+![Ticket Management](screenshots/ticket-management.png)
+
+## Full-Stack Architecture
+
+Browser (HTML, CSS, JavaScript)
+          |
+       REST API
+          |
+    Python / Flask
+          |
+    MySQL Database
+
+## Frontend Technologies
+
+- HTML5
+- CSS3
+- JavaScript (ES6)
+- Fetch API
+- CSS Grid and Flexbox
+- Responsive Web Design
+
+## Launch the Dashboard
+
+Start the Flask application:
+
+    python app.py
+
+Open the following URL in your browser:
+
+    http://127.0.0.1:5000/
+
+## Future Enhancements
+
+- User authentication and authorization
+- Role-based access control
+- Email notifications
+- Ticket history and audit logs
+- Docker containerization
+- AWS cloud deployment
+

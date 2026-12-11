@@ -1,0 +1,206 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SupportDesk | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <h2>SupportDesk</h2>
+        <p class="subtitle">Ticket Management System</p>
+
+        <nav>
+            <a href="#dashboard" class="active">Dashboard</a>
+            <a href="#tickets">All Tickets</a>
+            <a href="#tickets" data-filter="Open">Open Tickets</a>
+            <a href="#tickets" data-filter="In Progress">In Progress</a>
+            <a href="#tickets" data-filter="Resolved">Resolved Tickets</a>
+        </nav>
+
+        <div class="profile">
+            <h4>Amogh</h4>
+            <p>Administrator</p>
+        </div>
+    </aside>
+
+    <!-- Main Dashboard -->
+    <main class="main-content" id="dashboard">
+
+        <header>
+            <div>
+                <h1>Support Dashboard</h1>
+                <p>Monitor and manage customer support tickets.</p>
+            </div>
+            <button id="new-ticket-btn" class="primary-btn">
+                + New Ticket
+            </button>
+        </header>
+
+        <!-- Statistics Cards -->
+        <section class="stats">
+            <div class="stat-card">
+                <h3>Total Tickets</h3>
+                <h2 id="total-tickets">0</h2>
+            </div>
+<div class="stat-card">
+    <h3>Closed Tickets</h3>
+    <h2 id="closed-tickets">0</h2>
+</div>
+
+            <div class="stat-card">
+                <h3>Open Tickets</h3>
+                <h2 id="open-tickets">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>In Progress</h3>
+                <h2 id="progress-tickets">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <h3>Resolved Tickets</h3>
+                <h2 id="resolved-tickets">0</h2>
+            </div>
+        </section>
+
+<!-- Dashboard Analytics -->
+<section class="analytics">
+
+    <div class="chart-card">
+
+        <h2>Ticket Status Distribution</h2>
+        <p class="chart-subtitle">Overview of ticket lifecycle</p>
+
+        <div class="donut-chart" id="status-chart">
+            <div class="donut-center">
+                <h2 id="chart-total">0</h2>
+                <p>Total Tickets</p>
+            </div>
+        </div>
+
+        <div id="status-legend" class="chart-legend"></div>
+
+    </div>
+
+    <div class="chart-card">
+
+        <h2>Ticket Priority Breakdown</h2>
+        <p class="chart-subtitle">Tickets grouped by urgency</p>
+
+        <div id="priority-chart" class="priority-chart"></div>
+
+    </div>
+
+</section>
+
+
+        <!-- Ticket Management -->
+        <section class="ticket-section" id="tickets">
+
+            <div class="table-header">
+                <h2>Customer Support Tickets</h2>
+
+                <input type="text" id="search"
+                       placeholder="Search tickets...">
+
+                <select id="status-filter">
+                    <option value="">All Statuses</option>
+                    <option value="Open">Open</option>
+                    <option value="In Progress">In Progress</option>
+                    <option value="Resolved">Resolved</option>
+                </select>
+            </div>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ticket ID</th>
+                        <th>Subject</th>
+                        <th>Customer</th>
+                        <th>Priority</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+
+                <tbody id="ticket-table">
+                    <tr>
+                        <td colspan="6">No tickets loaded</td>
+                    </tr>
+                </tbody>
+            </table>
+
+        </section>
+
+        <footer>
+            <p>SupportDesk | Developed by Amogh Venkatesh Prasad K S</p>
+        </footer>
+
+    </main>
+
+<!-- New Ticket Popup -->
+<dialog id="ticket-modal">
+
+    <div class="modal-header">
+        <h2>Create New Ticket</h2>
+        <button type="button" id="close-modal"
+                class="close-btn">&times;</button>
+    </div>
+
+    <p class="modal-subtitle">
+        Enter customer details and describe the issue.
+    </p>
+
+    <form id="ticket-form">
+
+        <label for="customer-name">Customer Name *</label>
+        <input type="text" id="customer-name"
+               placeholder="Enter customer name"
+               maxlength="100" required>
+
+        <label for="customer-email">Email Address *</label>
+        <input type="email" id="customer-email"
+               placeholder="Enter email address"
+               maxlength="150" required>
+
+        <label for="ticket-subject">Ticket Subject *</label>
+        <input type="text" id="ticket-subject"
+               placeholder="Enter ticket subject"
+               maxlength="200" required>
+
+        <label for="ticket-description">Description</label>
+        <textarea id="ticket-description"
+                  rows="4"
+                  placeholder="Describe the issue"></textarea>
+
+        <label for="ticket-priority">Priority</label>
+        <select id="ticket-priority">
+            <option value="Low">Low</option>
+            <option value="Medium" selected>Medium</option>
+            <option value="High">High</option>
+        </select>
+
+        <p id="form-message" role="alert"></p>
+
+        <div class="modal-actions">
+            <button type="button" id="cancel-ticket"
+                    class="cancel-btn">Cancel</button>
+
+            <button type="submit" class="primary-btn">
+                Create Ticket
+            </button>
+        </div>
+
+    </form>
+
+</dialog>
+
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
