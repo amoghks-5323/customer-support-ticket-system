@@ -23,19 +23,21 @@ SupportDesk provides a centralized platform for creating, tracking, assigning, u
 - MySQL database integration
 - Environment-based database configuration
 
+
 ## Application Screenshots
 
 ### Support Dashboard
 
-![Dashboard](screenshots/dashboard.png)
+![Dashboard](screenshots/Screenshot%202026-12-11%20210108.png)
 
 ### Create New Ticket
 
-![Create Ticket](screenshots/create-ticket.png)
+![Create Ticket](screenshots/Screenshot%202026-12-11%20210612.png)
 
 ### Ticket Management
 
-![Ticket Management](screenshots/ticket-management.png)
+![Ticket Management](screenshots/Screenshot%202026-12-11%20210116.png)
+
 
 ## Technologies Used
 
